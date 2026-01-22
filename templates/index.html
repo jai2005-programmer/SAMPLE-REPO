@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+
+<body>
+    <div class="calculator">
+        <h1>Calculator</h1>
+        <div class="display" id="result">0</div>
+        <form id="calc-form">
+            <input type="number" id="a" placeholder="First number" required />
+            <select id="op" required>
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+            <input type="number" id="b" placeholder="Second number" required />
+            <button type="submit">Calculate</button>
+        </form>
+    </div>
+    <script>
+        const form = document.getElementById('calc-form');
+        const resultDiv = document.getElementById('result');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const a = document.getElementById('a').value;
+            const b = document.getElementById('b').value;
+            const op = document.getElementById('op').value;
+            const response = await fetch('/calculate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ a, b, op })
+            });
+            const data = await response.json();
+            resultDiv.textContent = data.result;
+        });
+    </script>
+</body>
+
+</html>
